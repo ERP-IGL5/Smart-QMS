@@ -1,0 +1,897 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\definecolor{bleu}{HTML}{174A70}
+\definecolor{bleuclair}{HTML}{EAF2F8}
+\definecolor{gris}{HTML}{F3F4F6}
+\definecolor{vert}{HTML}{E8F5E9}
+\definecolor{orange}{HTML}{FFF3E0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=bleu,
+  urlcolor=bleu,
+  citecolor=bleu,
+  pdftitle={SmartQMS Automotive -- Rapport de projet},
+  pdfauthor={Fezaim Mohamed El Amine},
+  pdfsubject={Projet ERP, Dataverse, Dynamics 365 et Power Automate}
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=1.8em}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SmartQMS Automotive}
+\fancyhead[R]{\small Rapport de projet}
+\fancyfoot[L]{\small Fezaim Mohamed El Amine}
+\fancyfoot[R]{\small \thepage}
+\setlength{\headheight}{15pt}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gris},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\newcommand{\Etablissement}{Établissement à compléter}
+\newcommand{\Encadrant}{Encadrant(e) à compléter}
+\newcommand{\StatutNonVerifie}{\textcolor{orange!70!black}{À vérifier}}
+\newcommand{\StatutPartiel}{\textcolor{bleu}{Partiel}}
+\newcommand{\StatutAbsent}{\textcolor{red!70!black}{Non démontré}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  {\Large \Etablissement\par}
+  \vspace{0.6cm}
+  {\large Module ERP -- IGL5\par}
+  \vspace{2.1cm}
+  {\Huge\bfseries Rapport de projet\par}
+  \vspace{0.5cm}
+  {\LARGE\bfseries SmartQMS Automotive\par}
+  \vspace{0.8cm}
+  {\Large Gestion de la qualité des lots fournisseurs\par}
+  \vspace{1.4cm}
+  \begin{tikzpicture}
+    \node[draw=bleu,rounded corners=5pt,fill=bleuclair,
+      text width=11cm,align=center,inner sep=14pt] {
+      \Large
+      Microsoft Dataverse\\[3pt]
+      Dynamics 365 -- application model-driven\\[3pt]
+      Power Automate
+    };
+  \end{tikzpicture}
+  \vfill
+  \begin{tabularx}{0.8\textwidth}{>{\bfseries}l Y}
+    Réalisé par : & Fezaim Mohamed El Amine\\
+    Encadré par : & \Encadrant\\
+    Année universitaire : & À compléter\\
+    Version du rapport : & 1.0 -- \today
+  \end{tabularx}
+  \vspace{1.4cm}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+SmartQMS Automotive est un projet de gestion de la qualité industrielle consacré
+à la traçabilité des composants reçus de fournisseurs. Il vise à suivre un lot
+depuis sa réception jusqu'à la décision qualité, en reliant fournisseurs,
+composants, inspections, lignes de contrôle, non-conformités et décisions.
+
+La solution examinée repose sur Microsoft Dataverse, deux modules d'application
+model-driven exportés avec Dynamics 365 et trois définitions de flux cloud
+Power Automate destinées à envoyer des notifications. Le modèle fonctionnel
+prévoit trois rôles : agent de réception, contrôleur qualité et responsable
+qualité. Les rôles et le circuit de validation décrivent la cible métier; leur
+configuration et leur fonctionnement n'ont pas été démontrés dans
+l'environnement au moment de la rédaction.
+
+Le dépôt contient une solution Dataverse managed en version 1.0.0.4, son
+contenu extrait, la documentation d'analyse et les trois définitions JSON des
+flux. L'examen des exports confirme huit tables métier et deux modules
+d'application. Il ne prouve toutefois pas que l'application et les flux ont été
+importés, publiés ou exécutés. Les flux présents sont des notifications
+événementielles; aucun flux d'approbation ni flux planifié n'est attesté.
+
+Enfin, l'énoncé du cours rend Dynamics NAV obligatoire, alors que le cahier des
+charges du projet remplace NAV par Dataverse. Cette dérogation doit être
+explicitement validée par l'enseignant. Le présent rapport distingue les
+éléments observés dans les exports, la cible fonctionnelle et les travaux qui
+restent à réaliser, afin de ne pas présenter comme testées des fonctions qui ne
+l'ont pas été.
+
+\textbf{Mots-clés :} ERP, qualité fournisseur, traçabilité, Dataverse,
+Dynamics 365, application model-driven, Power Automate, non-conformité.
+
+\tableofcontents
+\listoftables
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+
+\section{Contexte}
+
+Dans une activité industrielle, la réception de composants fournisseurs doit
+s'accompagner d'un contrôle documenté. L'entreprise doit pouvoir identifier le
+lot concerné, conserver les résultats d'inspection, traiter les écarts et
+justifier la décision prise sur le lot. Une information dispersée ou une
+traçabilité insuffisante peut retarder la production et compliquer l'analyse
+des défauts récurrents.
+
+SmartQMS Automotive propose de centraliser ces données dans Dataverse et de
+fournir une interface métier au moyen d'une application model-driven. Des flux
+Power Automate complètent le dispositif par des notifications liées à des
+événements Dataverse.
+
+\section{Problématique}
+
+Comment assurer une traçabilité cohérente entre les lots, les inspections, les
+non-conformités et les décisions qualité, tout en attribuant les opérations
+aux acteurs concernés et en informant rapidement les responsables?
+
+\section{Objectifs du projet}
+
+\begin{itemize}
+  \item Modéliser le processus de contrôle qualité des lots fournisseurs.
+  \item Structurer les données métier et leurs relations dans Dataverse.
+  \item Exploiter une application model-driven pour la consultation et la
+        gestion des informations.
+  \item Automatiser les notifications importantes au moyen de Power Automate.
+  \item Définir les rôles, règles de gestion, scénarios de test et modalités de
+        déploiement.
+  \item Évaluer honnêtement la conformité de la solution à l'énoncé du cours.
+\end{itemize}
+
+\section{Périmètre et méthode}
+
+Le périmètre documentaire couvre les fichiers du dépôt Smart-QMS, notamment le
+cahier des charges SmartQMS Automotive version 2.0, l'énoncé du module, les
+exports de solution 1.0.0.4 et la documentation associée. L'analyse est fondée
+sur les fichiers exportés; elle ne constitue pas une preuve de l'état d'un
+environnement Power Platform distant.
+
+La méthode adoptée comprend l'analyse du besoin, la lecture de la structure de
+solution et des définitions de flux, la synthèse du modèle de données, puis
+l'établissement d'une matrice d'écarts et d'un plan de validation. Les
+résultats d'exécution n'étant pas disponibles, les essais décrits dans ce
+rapport sont des tests à réaliser et non des tests réussis.
+
+\section{Organisation du rapport}
+
+Le rapport présente le besoin métier, le processus cible, l'architecture,
+le modèle Dataverse, l'application, les automatisations, la sécurité, le
+déploiement et les tests. Il se termine par le bilan de conformité et les
+priorités pour finaliser la démonstration.
+
+\chapter{Analyse du besoin métier}
+
+\section{Description du processus}
+
+Le processus étudié commence à la réception d'un lot de composants. Le lot est
+associé à un fournisseur et à un composant. Un contrôleur qualité crée une
+inspection, saisit les résultats des contrôles et, en cas d'écart, enregistre
+une non-conformité. La cause racine et l'action corrective sont documentées.
+Le responsable qualité examine ensuite le dossier, statue sur le lot et
+consigne une décision justifiée.
+
+\section{Acteurs et responsabilités}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Rôles fonctionnels proposés}
+  \begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm}Y Y}
+    \toprule
+    Rôle & Responsabilités principales & État dans l'export\\
+    \midrule
+    Agent de réception &
+      Créer le lot et renseigner le fournisseur, le composant, la quantité et
+      les dates disponibles. &
+      Rôle métier proposé; permissions à configurer et tester.\\
+    Contrôleur qualité &
+      Créer l'inspection, saisir les lignes de contrôle et signaler les
+      résultats non conformes. &
+      Rôle métier proposé; permissions à configurer et tester.\\
+    Responsable qualité &
+      Examiner les résultats, approuver ou retourner le dossier et enregistrer
+      la décision finale. &
+      Rôle métier proposé; circuit d'approbation non attesté.\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Les rôles listés sont une proposition fonctionnelle. Les exports contiennent
+des références à des identifiants de rôles liés aux applications, mais ne
+permettent pas d'établir leurs noms ni les permissions effectives. La sécurité
+doit être définie dans Dataverse; le simple masquage d'une commande dans
+l'interface ne constitue pas un contrôle d'accès suffisant.
+
+\section{Besoins fonctionnels}
+
+\begin{enumerate}
+  \item Créer et consulter les fournisseurs, composants et lots.
+  \item Relier un lot à son fournisseur et au composant reçu.
+  \item Créer une inspection avec son responsable, sa date et ses lignes de
+        contrôle.
+  \item Enregistrer les valeurs attendues, réelles, les tolérances et le
+        résultat du contrôle.
+  \item Déclarer et suivre les non-conformités, leur sévérité, leur cause
+        racine et l'action corrective.
+  \item Conserver une décision qualité, son statut, son auteur, sa date et sa
+        justification.
+  \item Évaluer la qualité fournisseur à partir des lots et rejets.
+  \item Notifier les acteurs concernés lorsqu'un événement métier le justifie.
+\end{enumerate}
+
+\section{Besoins non fonctionnels}
+
+\begin{itemize}
+  \item Utiliser uniquement des données fictives dans la démonstration.
+  \item Appliquer les permissions au niveau Dataverse et tester au moins deux
+        profils distincts.
+  \item Conserver des relations traçables entre enregistrements.
+  \item Fournir une interface utilisable sur un poste et, après vérification,
+        sur tablette ou mobile.
+  \item Éviter la publication de destinataires réels, secrets ou connexions
+        personnelles.
+  \item Documenter l'import, les tests, les anomalies et les limites.
+\end{itemize}
+
+\section{Règles de gestion}
+
+\begin{enumerate}
+  \item Un lot doit être lié à un fournisseur et à un composant avant sa
+        soumission au contrôle.
+  \item Une inspection est rattachée à un lot et contient une ou plusieurs
+        lignes de contrôle.
+  \item Un échec de contrôle peut donner lieu à une non-conformité associée au
+        lot et, lorsque cela s'applique, à la ligne concernée.
+  \item Une sévérité élevée doit imposer la saisie de la cause racine. La règle
+        exportée utilise la valeur d'option numérique 3; son libellé métier
+        exact reste à confirmer dans l'environnement.
+  \item La décision finale comprend un type, un statut, un décideur, une date
+        et une justification.
+  \item La mise en quarantaine et la libération d'un lot doivent être
+        explicites et réservées aux profils autorisés.
+  \item Les données de démonstration, notamment les fournisseurs et les
+        adresses électroniques, doivent être fictives.
+\end{enumerate}
+
+\chapter{Modélisation du processus}
+
+\section{Parcours nominal et traitement d'une anomalie}
+
+Le parcours cible commence par l'enregistrement du lot, suivi de son
+inspection. Si les contrôles sont conformes, le dossier est soumis au
+responsable qualité. Si un résultat échoue, le contrôleur crée une
+non-conformité et documente les actions requises avant la décision. En cas de
+refus, le dossier revient pour correction ou recontrôle.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.8cm and 1.0cm,
+    etape/.style={draw=bleu,rounded corners,fill=bleuclair,
+      text width=2.45cm,minimum height=1.1cm,align=center},
+    decision/.style={draw=bleu,diamond,aspect=2.1,fill=orange,
+      text width=2.0cm,align=center,inner sep=2pt},
+    fleche/.style={-{Stealth[length=2mm]},thick,draw=bleu}
+  ]
+    \node[etape] (lot) {Réception\\Créer le lot};
+    \node[etape,below=of lot] (inspection) {Contrôleur\\Réaliser l'inspection};
+    \node[decision,below=of inspection] (conforme) {Résultats conformes?};
+    \node[etape,left=2.7cm of conforme] (nc) {Créer la non-conformité\\Cause et action corrective};
+    \node[etape,below=of conforme] (soumission) {Soumettre le dossier};
+    \node[decision,below=of soumission] (approbation) {Décision du responsable?};
+    \node[etape,right=2.7cm of approbation] (retour) {Retour pour correction\\ou recontrôle};
+    \node[etape,below=of approbation] (fin) {Enregistrer la décision\\Clôturer le lot};
+
+    \draw[fleche] (lot) -- (inspection);
+    \draw[fleche] (inspection) -- (conforme);
+    \draw[fleche] (conforme) -- node[left,font=\scriptsize]{Non} (nc);
+    \draw[fleche] (nc) |- (soumission);
+    \draw[fleche] (conforme) -- node[right,font=\scriptsize]{Oui} (soumission);
+    \draw[fleche] (soumission) -- (approbation);
+    \draw[fleche] (approbation) -- node[right,font=\scriptsize]{Approuvé} (fin);
+    \draw[fleche] (approbation) -- node[above,font=\scriptsize]{Refusé} (retour);
+    \draw[fleche] (retour) |- (inspection.east);
+  \end{tikzpicture}
+  \caption{Processus métier cible de contrôle qualité}
+  \label{fig:processus}
+\end{figure}
+
+Cette représentation décrit le processus visé. L'export du BPF ne démontre
+pas l'implémentation complète de ces étapes : le XAML fourni montre une étape
+associée au numéro du lot. L'approbation du responsable est également à mettre
+en œuvre et à valider.
+
+\section{Diagramme de cas d'utilisation}
+
+Le dépôt contient un diagramme de cas d'utilisation fourni comme ressource.
+Il doit être harmonisé avec les rôles réellement configurés avant d'être
+présenté comme une description fidèle de l'application.
+
+\begin{figure}[htbp]
+  \centering
+  \IfFileExists{../docs/diagrams/smartqms_use_case_diagram.png}{
+    \includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]
+      {../docs/diagrams/smartqms_use_case_diagram.png}
+  }{
+    \fbox{\parbox{0.85\textwidth}{\centering
+      Diagramme de cas d'utilisation absent. Le fichier attendu est
+      \texttt{docs/diagrams/smartqms\_use\_case\_diagram.png}.}}
+  }
+  \caption{Diagramme de cas d'utilisation disponible dans le dépôt}
+  \label{fig:cas-utilisation}
+\end{figure}
+
+\chapter{Architecture de la solution}
+
+\section{Vue d'ensemble}
+
+L'architecture documentée s'appuie sur Dataverse comme stockage et service de
+données, une application model-driven comme interface et Power Automate pour
+les notifications. Les flux utilisent des connecteurs Dataverse et Office 365
+Outlook dans leurs définitions exportées. La présence d'un export ne garantit
+pas que les connexions soient configurées ou que les flux soient actifs.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=1.0cm,
+    bloc/.style={draw=bleu,rounded corners,fill=bleuclair,
+      text width=3.0cm,minimum height=1.2cm,align=center},
+    fleche/.style={-{Stealth[length=2mm]},thick,draw=bleu}
+  ]
+    \node[bloc] (acteurs) {Acteurs métier\\Réception -- Contrôle -- Qualité};
+    \node[bloc,right=of acteurs] (app) {Dynamics 365\\Application model-driven};
+    \node[bloc,right=of app] (data) {Microsoft Dataverse\\8 tables métier};
+    \node[bloc,right=of data] (flows) {Power Automate\\Notifications événementielles};
+    \node[bloc,below=1.25cm of flows] (mail) {Office 365 Outlook\\Courriel de notification};
+
+    \draw[fleche] (acteurs) -- (app);
+    \draw[<->,thick,draw=bleu] (app) -- node[above,font=\scriptsize]
+      {consultation et mise à jour} (data);
+    \draw[fleche] (data) -- node[above,font=\scriptsize]
+      {événements Dataverse} (flows);
+    \draw[fleche] (flows) -- (mail);
+  \end{tikzpicture}
+  \caption{Architecture logique documentée}
+  \label{fig:architecture}
+\end{figure}
+
+\section{Composants observés}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Composants identifiés dans l'export 1.0.0.4}
+  \begin{tabularx}{\textwidth}{>{\bfseries}p{3.1cm}Y Y}
+    \toprule
+    Composant & Éléments observés & Limites de preuve\\
+    \midrule
+    Dataverse &
+      Solution \texttt{SmartQMSAutomotive}, version 1.0.0.4; huit tables métier;
+      règle métier classique et processus métier de lot. &
+      L'import et la publication dans un environnement n'ont pas été vérifiés.\\
+    Application &
+      Deux modules model-driven exportés : \texttt{SmartQMS Automotive} et
+      \texttt{SmartQMS 2}. &
+      Le module retenu, les écrans réellement opérationnels et les parcours
+      CRUD restent à tester.\\
+    Power Automate &
+      Trois définitions JSON de notifications déclenchées par Dataverse. &
+      Connexions, activation, conditions réelles et historique d'exécution
+      restent à vérifier.\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Choix technologique et dérogation}
+
+L'énoncé du module exige Microsoft Dynamics NAV. Le cahier des charges de
+SmartQMS remplace NAV par Dataverse et une application model-driven. Cette
+substitution constitue un écart au sujet obligatoire et ne peut pas être
+considérée comme automatiquement conforme. Une validation explicite de
+l'enseignant est nécessaire. Le présent projet documente l'architecture
+Dataverse effectivement exportée, sans la présenter comme une implémentation
+NAV.
+
+\chapter{Conception des données dans Dataverse}
+
+\section{Tables métier}
+
+Le schéma exporté comprend huit tables personnalisées. Les noms logiques sont
+relevés du fichier \texttt{customizations.xml}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tables métier de SmartQMS}
+  \begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm}p{4.5cm}Y}
+    \toprule
+    Table & Nom logique & Données principales\\
+    \midrule
+    Fournisseur & \texttt{sqms\_sqmssupplier} &
+      Code, nom, adresse, pays, courriel, téléphone, statut et notation qualité.\\
+    Composant & \texttt{sqms\_sqmscomponent} &
+      Code, description, catégorie, criticité, spécification, unité et statut.\\
+    Lot qualité & \texttt{sqms\_sqmsqualitylot} &
+      Numéro, fournisseur, composant, référence de lot, quantité, dates et statut.\\
+    En-tête d'inspection & \texttt{sqms\_sqmsinspectionheader} &
+      Numéro, lot, date, type, inspecteur, statut et commentaires.\\
+    Ligne d'inspection & \texttt{sqms\_sqmsinspectionline} &
+      Contrôle, inspection, valeurs attendue et réelle, tolérances et résultat.\\
+    Non-conformité & \texttt{sqms\_sqmsnonconformity} &
+      Numéro, lot, ligne, description, sévérité, cause, action corrective et statut.\\
+    Décision qualité & \texttt{sqms\_sqmsqualitydecision} &
+      Numéro, lot, type, statut, date, décideur, justification et conditions.\\
+    Qualité fournisseur & \texttt{sqms\_sqmssupplierquality} &
+      Fournisseur, période, nombre de lots, rejets, taux de défaut et score.\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Relations}
+
+Les colonnes de recherche (lookup) exportées établissent les liens métier
+suivants :
+
+\begin{itemize}
+  \item Un fournisseur peut être associé à plusieurs lots qualité.
+  \item Un composant peut apparaître dans plusieurs lots.
+  \item Un lot peut être associé à plusieurs inspections, non-conformités et
+        décisions qualité.
+  \item Une inspection comprend plusieurs lignes de contrôle.
+  \item Une ligne d'inspection peut être reliée à une non-conformité.
+  \item Un fournisseur peut être associé à plusieurs enregistrements
+        d'évaluation qualité.
+\end{itemize}
+
+Ces cardinalités résument les références observées; les comportements de
+suppression, les règles de cascade et les contraintes effectives doivent être
+confirmés dans l'environnement Dataverse.
+
+\section{Qualité du modèle et points à clarifier}
+
+\begin{itemize}
+  \item Des colonnes nommées \texttt{sqms\_nouvellecolonne} apparaissent dans
+        plusieurs tables. Leur objectif et leur libellé doivent être clarifiés.
+  \item La table d'inspection contient une date d'inspection, mais l'export ne
+        démontre pas de champ de date d'échéance.
+  \item Les libellés des options de statut et de sévérité doivent être
+        contrôlés dans l'environnement avant de configurer les conditions des
+        flux.
+  \item Les anciennes images ERD qui mentionnent des tables NAV sont archivées
+        et ne représentent pas le schéma Dataverse actuel.
+\end{itemize}
+
+\chapter{Application model-driven}
+
+\section{Éléments d'interface exportés}
+
+La solution contient deux modules model-driven distincts : \texttt{SmartQMS
+Automotive} et \texttt{SmartQMS 2}. Le second référence les huit tables métier.
+L'export recense aussi 28 formulaires système et 98 vues/requêtes enregistrées
+dans son contenu XML. Ces chiffres globaux ne signifient pas que 28 formulaires
+ou 98 vues ont été spécifiquement conçus ou validés pour la démonstration.
+
+\section{Parcours d'utilisation cible}
+
+\begin{enumerate}
+  \item L'agent de réception sélectionne ou crée le fournisseur et le composant,
+        puis enregistre le lot.
+  \item Le contrôleur qualité ouvre le lot, crée une inspection et ajoute les
+        lignes de contrôle.
+  \item Si un contrôle échoue, le contrôleur crée une non-conformité reliée au
+        lot et, si pertinent, à la ligne d'inspection.
+  \item Le responsable qualité examine le dossier, consigne la décision et
+        justifie l'acceptation, le rejet ou le retour pour correction.
+  \item Les acteurs consultent l'état final du lot et l'évaluation fournisseur.
+\end{enumerate}
+
+Ce parcours est une cible fonctionnelle à confronter à l'application importée.
+Le guide utilisateur du dépôt est un brouillon; il ne constitue pas une preuve
+que ces écrans ont été parcourus dans un environnement.
+
+\section{Exigences d'interface à valider}
+
+\begin{itemize}
+  \item Identifier le module qui sera présenté et supprimer toute ambiguïté
+        entre les deux applications exportées.
+  \item Vérifier au moins quatre écrans ou vues réellement fonctionnels.
+  \item Tester la consultation, la création, la modification et, lorsque
+        permise, la suppression d'enregistrements.
+  \item Contrôler la navigation entre lot, inspection, ligne, non-conformité et
+        décision.
+  \item Vérifier les permissions effectives par rôle; ne pas dépendre
+        uniquement du masquage conditionnel de commandes.
+  \item Tester la lisibilité et l'usage sur tablette ou petit écran.
+  \item Ajouter des captures d'écran prises dans l'environnement réel après
+        validation.
+\end{itemize}
+
+\chapter{Automatisations Power Automate}
+
+\section{Flux présents}
+
+La version 1.0.0.4 comprend trois fichiers JSON de flux cloud. Les copies
+publiées dans le dépôt remplacent les destinataires personnels par des adresses
+réservées au domaine \texttt{.invalid}. Ces adresses sont des marqueurs et
+doivent être remplacées par des destinataires fictifs avant activation.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Analyse des flux exportés}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}Y Y}
+    \toprule
+    Flux & Comportement observé dans le JSON & Vérifications nécessaires\\
+    \midrule
+    \texttt{SQMS\_Flow\_01\_New\_Nonconformity\_Notification} &
+      Déclencheur Dataverse sur la table de non-conformité, valeur
+      \texttt{message=1}; condition de sévérité différente de
+      \texttt{Critical}; envoi d'un courriel haute importance. &
+      Confirmer l'événement \texttt{message}, la valeur exacte du choix et les
+      destinataires.\\
+    \texttt{PA\_02\_Critical\_NC\_Alert} &
+      Déclencheur Dataverse sur la table de non-conformité, valeur
+      \texttt{message=4}; condition de sévérité égale à \texttt{Critical};
+      envoi d'une alerte par courriel. &
+      Confirmer l'événement et la représentation du choix Dataverse.\\
+    \texttt{PA\_03\_Quality\_Decision\_Notification} &
+      Déclencheur sur la table de décision qualité, valeur
+      \texttt{message=4}; condition de statut égale à \texttt{Approved };
+      courriel dont le contenu exporté est statique. &
+      Vérifier et corriger l'espace final après \texttt{Approved}, le statut
+      réel et le contenu du message.\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Les conditions portent sur des choix Dataverse comparés à des libellés
+textuels. Leur résultat dépend de la valeur renvoyée par le déclencheur et doit
+être testé dans l'environnement cible. La signification exacte des codes
+\texttt{message} doit également être confirmée.
+
+\section{Écarts aux exigences du cours}
+
+\begin{itemize}
+  \item Aucun des trois flux exportés ne met en place un circuit d'approbation.
+  \item Aucun flux planifié ou récurrent n'est présent dans ces définitions.
+  \item Les exports ne montrent pas de gestion explicite des erreurs via
+        \texttt{run after}, ni de notification dédiée en cas d'échec.
+  \item Les définitions analysées ne montrent pas de boucle ni de variable.
+  \item Les fichiers ne contiennent pas l'historique d'exécution des flux.
+\end{itemize}
+
+\section{Automatisations à réaliser}
+
+\begin{enumerate}
+  \item \textbf{Approbation d'inspection :} au dépôt d'une inspection, envoyer
+        une demande au responsable qualité, enregistrer l'approbation ou le
+        refus dans Dataverse et notifier le contrôleur.
+  \item \textbf{Notification de non-conformité :} corriger la condition de
+        sévérité, vérifier l'idempotence et rendre les destinataires
+        configurables.
+  \item \textbf{Suivi des inspections en retard :} ajouter ou définir une date
+        d'échéance, puis créer une récurrence quotidienne qui identifie les
+        inspections ouvertes échues et notifie le responsable.
+\end{enumerate}
+
+Cette liste est une recommandation de mise en conformité et non la description
+de fonctions déjà livrées.
+
+\chapter{Sécurité et gestion des accès}
+
+\section{Principes}
+
+Les comptes et données utilisés dans la démonstration doivent être fictifs.
+Les autorisations doivent être appliquées dans Dataverse aux tables et
+enregistrements concernés. Les comptes de réception, de contrôle et de
+responsabilité qualité doivent permettre de vérifier la séparation des tâches.
+
+\section{Matrice de permissions proposée}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Matrice fonctionnelle de permissions à configurer}
+  \begin{tabularx}{\textwidth}{>{\bfseries}p{3.1cm}YYY}
+    \toprule
+    Donnée / action & Réception & Contrôle qualité & Responsable qualité\\
+    \midrule
+    Fournisseurs et composants & Lire & Lire & Lire\\
+    Lots & Créer, lire, modifier avant soumission & Lire, mettre à jour le suivi & Lire, décider du statut final\\
+    Inspections et lignes & Lire & Créer, lire, modifier & Lire\\
+    Non-conformités & Lire & Créer, lire, mettre à jour & Lire, examiner\\
+    Décisions qualité & Lire & Lire & Créer, lire, modifier\\
+    Évaluation fournisseur & Lire & Lire & Lire et valider\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cette matrice est indicative; elle n'est pas la configuration de sécurité
+observée. Les portées d'accès (utilisateur, unité commerciale ou organisation),
+les équipes, les propriétaires d'enregistrements et les règles de partage
+doivent être ajustés à l'environnement et vérifiés avec des comptes séparés.
+
+\chapter{Déploiement et exploitation}
+
+\section{Préparation de l'environnement}
+
+\begin{enumerate}
+  \item Utiliser un environnement Power Platform de développement ou d'essai,
+        jamais la production pour les tests du projet.
+  \item Vérifier que les composants requis par la solution sont disponibles.
+  \item Importer le paquet managed
+        \texttt{SmartQMSAutomotive\_1\_0\_0\_4\_managed\_public.zip}.
+  \item Résoudre les dépendances signalées, publier les personnalisations et
+        examiner les deux modules exportés.
+  \item Sélectionner l'application de démonstration et vérifier sa navigation
+        vers les tables métier.
+  \item Créer ou attribuer des rôles et comptes fictifs distincts.
+  \item Reconnecter les références Dataverse et Outlook des flux.
+  \item Remplacer les destinataires \texttt{.invalid}, vérifier les choix et
+        les codes de déclenchement, puis seulement activer les flux validés.
+\end{enumerate}
+
+Le paquet managed public est la version préparée pour l'import et la
+publication. L'archive originale 1.0.0.4 contenait des adresses personnelles
+et reste exclue de la version publique. La version 1.0.0.3 est conservée à
+titre historique; elle ne doit pas être importée par erreur.
+
+\section{Gestion des modifications}
+
+Les évolutions devraient être réalisées dans une solution non gérée de
+développement, puis testées avant export d'un paquet de livraison. Les
+connexions, comptes et secrets ne doivent pas être versionnés. Chaque mise à
+jour doit être accompagnée d'une note de version et de preuves de test.
+
+\chapter{Plan de validation}
+
+\section{Approche}
+
+Les tests ci-dessous définissent les critères d'acceptation. À la rédaction,
+aucun résultat d'exécution dans un environnement Power Platform n'a été fourni.
+Le statut de chaque test est donc \textbf{à exécuter}; il ne doit pas être
+transformé en « réussi » sans preuve.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.1cm}
+  >{\raggedright\arraybackslash}p{7.1cm}
+  >{\raggedright\arraybackslash}p{2.4cm}}
+  \caption{Tests d'acceptation à consigner}\\
+  \toprule
+  Test & Résultat attendu & État actuel\\
+  \midrule
+  \endfirsthead
+  \toprule
+  Test & Résultat attendu & État actuel\\
+  \midrule
+  \endhead
+  Création d'un lot fictif &
+    Le lot est enregistré et lié au fournisseur et au composant attendus. &
+    À exécuter\\
+  Création d'une inspection &
+    L'inspection et ses lignes de contrôle sont liées au bon lot. &
+    À exécuter\\
+  Règle de cause racine &
+    La cause racine est exigée pour l'option de sévérité configurée; le libellé
+    correspondant à la valeur 3 est confirmé. &
+    À exécuter\\
+  Notification non critique &
+    Le flux attendu s'exécute une seule fois et le message arrive au compte de
+    test configuré. &
+    À exécuter\\
+  Alerte critique &
+    Le choix de sévérité critique active la bonne branche et génère la
+    notification attendue. &
+    À exécuter\\
+  Décision approuvée &
+    La condition du statut correspond à la valeur réelle Dataverse et le
+    destinataire reçoit la notification. &
+    À exécuter\\
+  Approbation et refus &
+    La décision est enregistrée, le statut mis à jour et les acteurs notifiés. &
+    À réaliser et tester\\
+  Permissions par rôle &
+    Chaque compte peut effectuer les actions prévues et ne peut pas consulter
+    ou modifier les données hors périmètre. &
+    À exécuter\\
+  Rappel planifié &
+    Les inspections échues sont sélectionnées selon une échéance définie et
+    une notification non dupliquée est envoyée. &
+    À réaliser et tester\\
+  Gestion d'erreur &
+    Un échec de connecteur est visible et le responsable est notifié selon la
+    politique configurée. &
+    À réaliser et tester\\
+  Utilisation sur tablette &
+    Les formulaires et vues restent lisibles et les actions métier accessibles. &
+    À exécuter\\
+  \bottomrule
+\end{longtable}
+
+\section{Traçabilité des preuves}
+
+Pour chaque test, consigner l'identifiant, la date, l'environnement, le rôle,
+les données fictives utilisées, le résultat attendu, le résultat observé, une
+capture ou un journal d'exécution et les anomalies détectées. Les preuves
+doivent provenir de l'environnement réel; une définition JSON ou un schéma ne
+prouve pas l'exécution réussie d'un flux.
+
+\chapter{Bilan et conformité à l'énoncé}
+
+\section{Matrice de conformité}
+
+\begin{table}[htbp]
+  \centering
+  \caption{État des exigences du module au vu des éléments du dépôt}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.1cm}Y p{2.4cm}}
+    \toprule
+    Exigence & Éléments disponibles & État\\
+    \midrule
+    Dynamics NAV obligatoire &
+      Le cahier des charges remplace NAV par Dataverse. &
+      Dérogation à valider\\
+    Modélisation du processus &
+      Analyse, rôles proposés, diagramme de cas d'utilisation et processus
+      cible documentés. &
+      Partiel\\
+    Au moins trois objets NAV &
+      Pas d'objets NAV dans la version actuelle; solution Dataverse à la place. &
+      Non conforme à ce stade\\
+    Application Power Apps, au moins quatre écrans &
+      Deux modules model-driven dans l'export; nombre d'écrans et parcours
+      fonctionnels non vérifiés. &
+      À tester\\
+    CRUD et gestion des rôles &
+      Tables, formulaires et vues exportés; droits et opérations non vérifiés. &
+      À tester\\
+    Trois flux dont approbation et flux planifié &
+      Trois notifications événementielles exportées; approbation et récurrence
+      non attestées. &
+      Partiel\\
+    Gestion des erreurs &
+      Pas de traitement explicite par \texttt{run after} attesté dans les JSON. &
+      À compléter\\
+    Rapport, présentation et vidéo &
+      Documentation source et présent rapport; autres livrables visuels et
+      vidéo à produire après validation. &
+      Partiel\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Points forts}
+
+\begin{itemize}
+  \item Le domaine métier et les entités principales sont clairement identifiés.
+  \item Le modèle relie les objets clés de la traçabilité qualité.
+  \item Une solution Dataverse exportée et trois définitions de notifications
+        sont disponibles.
+  \item La structure du dépôt sépare la documentation, Dataverse, Power Apps,
+        Power Automate, le rapport et la présentation.
+  \item Les limites et éléments non vérifiés sont explicitement documentés.
+\end{itemize}
+
+\section{Limites et risques}
+
+\begin{itemize}
+  \item La substitution de NAV par Dataverse peut être jugée non conforme sans
+        autorisation de l'enseignant.
+  \item L'état des fichiers exportés ne prouve pas l'état d'exécution dans
+        Power Platform.
+  \item Le circuit d'approbation et le flux planifié exigés ne sont pas
+        attestés dans la version examinée.
+  \item Les choix, codes de déclenchement, destinataires et connexions des flux
+        sont à vérifier avant activation.
+  \item Les rôles et permissions effectifs ne sont pas établis.
+  \item Le champ d'échéance d'inspection et la signification de certaines
+        colonnes doivent être clarifiés.
+\end{itemize}
+
+\section{Plan d'action prioritaire}
+
+\begin{enumerate}
+  \item Obtenir l'accord écrit de l'enseignant sur la substitution de NAV par
+        Dataverse.
+  \item Importer la solution dans un environnement de test et identifier le
+        module model-driven à présenter.
+  \item Vérifier le modèle, les formulaires, la navigation et les opérations
+        CRUD avec des données fictives.
+  \item Configurer et tester les rôles Dataverse avec au moins deux comptes.
+  \item Corriger les conditions des notifications, puis créer et valider un
+        flux d'approbation et un flux planifié.
+  \item Ajouter une gestion explicite des erreurs et des notifications d'échec.
+  \item Exécuter le plan de test et archiver les preuves.
+  \item Compléter les captures, le guide utilisateur, le support oral et la
+        vidéo de démonstration.
+\end{enumerate}
+
+\chapter{Conclusion}
+
+SmartQMS Automotive propose une base cohérente pour organiser la traçabilité
+qualité des lots fournisseurs autour de Dataverse, d'une application
+model-driven et de notifications Power Automate. Les exports examinés
+contiennent huit tables métier, deux modules d'application, des composants
+Dataverse complémentaires et trois flux événementiels.
+
+La solution ne peut toutefois pas être décrite comme entièrement opérationnelle
+sur la seule base de ces exports. Les rôles, les parcours de l'application,
+l'approbation, la planification, la gestion d'erreurs et les exécutions restent
+à démontrer. L'exigence Dynamics NAV constitue un écart majeur à faire valider.
+
+La prochaine étape consiste donc à importer la solution dans un environnement
+de test, corriger les automatisations, configurer les permissions puis exécuter
+les tests avec des données fictives. Les résultats obtenus permettront de
+mettre à jour ce rapport et de préparer une démonstration fidèle au produit
+réel.
+
+\appendix
+\chapter{Références}
+
+\begin{enumerate}
+  \item Énoncé du projet ERP, fichier
+        \texttt{docs/source/enoncé.txt}, dépôt Smart-QMS.
+  \item Cahier des charges SmartQMS Automotive, version 2.0, fichier
+        \texttt{docs/source/cahier\_charges\_Microsoft365 (1).pdf}.
+  \item Dépôt du projet Smart-QMS, code source, documentation et exports :
+        \url{https://github.com/ERP-IGL5/Smart-QMS}.
+  \item Documentation Microsoft Learn, Microsoft Dataverse :
+        \url{https://learn.microsoft.com/power-apps/maker/data-platform/}.
+  \item Documentation Microsoft Learn, applications pilotées par modèle :
+        \url{https://learn.microsoft.com/power-apps/maker/model-driven-apps/}.
+  \item Documentation Microsoft Learn, Power Automate :
+        \url{https://learn.microsoft.com/power-automate/}.
+  \item Tabler Icons, utilisé dans l'ancien diagramme ER HTML archivé :
+        \url{https://tabler.io/icons}.
+\end{enumerate}
+
+\chapter{Annexe : procédure de compilation}
+
+Le fichier source est \texttt{rapport/rapport.tex}. Depuis le dossier
+\texttt{rapport}, compiler deux fois avec pdfLaTeX afin de générer la table des
+matières, les listes et les références croisées :
+
+\begin{lstlisting}
+pdflatex rapport.tex
+pdflatex rapport.tex
+\end{lstlisting}
+
+Le diagramme de cas d'utilisation est inclus automatiquement lorsque le fichier
+\texttt{../docs/diagrams/smartqms\_use\_case\_diagram.png} est disponible.
+Les informations d'établissement, d'encadrement et d'année universitaire sont
+définies au début du fichier et peuvent être adaptées avant la compilation.
+
+\end{document}

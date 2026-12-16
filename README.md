@@ -56,7 +56,7 @@ dataverse/
 powerapps/                 # Documentation de l'application model-driven
 powerautomate/
   flows/                   # Les 3 definitions JSON exportees
-rapport/                   # A completer avec le rapport PDF
+rapport/                   # Source LaTeX du rapport; PDF a generer
 presentation/              # A completer avec le support de soutenance
 archive/
   SmartQMSAutomotive_1_0_0_3/
