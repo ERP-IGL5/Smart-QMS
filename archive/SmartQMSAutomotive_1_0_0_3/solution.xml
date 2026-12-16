@@ -1,0 +1,130 @@
+<ImportExportXml version="9.2.26112.164" SolutionPackageVersion="9.2" languagecode="1036" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.164" OrganizationSchemaType="Full" CRMServerServiceabilityVersion="9.2.26112.00164">
+  <SolutionManifest>
+    <UniqueName>SmartQMSAutomotive</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="SmartQMS Automotive" languagecode="1036" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.0.3</Version>
+    <Managed>1</Managed>
+    <Publisher>
+      <UniqueName>SmartQMSPublisher</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="SmartQMS Publisher" languagecode="1036" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>sqms</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>42964</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="sqms_qualitylotmanagementprocess2" behavior="0" />
+      <RootComponent type="1" schemaName="sqms_sqmscomponent" behavior="0" />
+      <RootComponent type="1" schemaName="sqms_sqmsinspectionheader" behavior="0" />
+      <RootComponent type="1" schemaName="sqms_sqmsinspectionline" behavior="0" />
+      <RootComponent type="1" schemaName="sqms_sqmsnonconformity" behavior="0" />
+      <RootComponent type="1" schemaName="sqms_sqmsqualitydecision" behavior="0" />
+      <RootComponent type="1" schemaName="sqms_sqmsqualitylot" behavior="0" />
+      <RootComponent type="1" schemaName="sqms_sqmssupplier" behavior="0" />
+      <RootComponent type="1" schemaName="sqms_sqmssupplierquality" behavior="0" />
+      <RootComponent type="9" schemaName="sqms_category" behavior="0" />
+      <RootComponent type="9" schemaName="sqms_criticality" behavior="0" />
+      <RootComponent type="9" schemaName="sqms_status" behavior="0" />
+      <RootComponent type="9" schemaName="sqms_unitofmeasure" behavior="0" />
+      <RootComponent type="29" id="{2290f232-e5f2-f111-84eb-000d3a28d50b}" behavior="0" />
+      <RootComponent type="29" id="{7dd3e784-46f3-f111-84e9-6045bd9f23b6}" behavior="0" />
+      <RootComponent type="60" id="{9de39518-87f2-f111-84e9-6045bd9f23b6}" behavior="0" />
+      <RootComponent type="60" id="{a5743206-86f2-f111-84e9-6045bd9f23b6}" behavior="0" />
+      <RootComponent type="62" schemaName="sqms_SmartQMS2" behavior="0" />
+      <RootComponent type="62" schemaName="sqms_SmartQMSAutomotive" behavior="0" />
+      <RootComponent type="62" schemaName="sqms_SmartQMSe" behavior="0" />
+      <RootComponent type="80" schemaName="sqms_SmartQMSAutomotive" behavior="0" />
+      <RootComponent type="80" schemaName="sqms_SmartQMSe" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="sqms_SmartQMSAutomotive" displayName="SmartQMS Automotive" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="sqms_SmartQMSe" displayName="SmartQMS 2" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=sqms_SmartQMSAutomotive,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="sqms_SmartQMSAutomotive" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=sqms_SmartQMSe,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="sqms_SmartQMSe" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

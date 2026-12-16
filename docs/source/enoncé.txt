@@ -1,0 +1,141 @@
+ Annonce – Projet: Dynamics NAV, Power Apps et Power Automate (travail individuel)
+
+Bonjour à toutes et à tous,
+
+Dans le cadre du module ERP, chaque étudiant devra concevoir et réaliser, individuellement, une solution de gestion intégrée reposant sur Microsoft Dynamics NAV, Power Apps et Power Automate.
+
+🎯 Objectifs du projet
+
+Analyser un besoin métier réel et le traduire en solution informatique
+Paramétrer et étendre un ERP (Dynamics NAV) selon un processus de gestion
+Développer une application métier low-code connectée à l’ERP (Power Apps)
+Automatiser des processus de gestion (Power Automate)
+Documenter, tester et présenter une solution de niveau professionnel
+
+✅ 1. Organisation
+
+Le projet est strictement individuel
+
+💡 Exemples de sujets (libres, sous réserve de validation)
+
+Gestion du cycle d’achat (demande d’achat, validation, commande, réception)
+Gestion des ventes et de la facturation avec suivi des relances clients
+Gestion de stock avec alertes de seuil et réapprovisionnement automatique
+Gestion des notes de frais et des congés avec circuit de validation
+Suivi de maintenance, de parc matériel ou d’interventions terrain
+Gestion de projet et de temps passé (ressources, tâches, facturation)
+
+Le sujet doit porter sur un processus de gestion complet, avec plusieurs acteurs (au moins 2 rôles) et une logique de validation.
+
+✅ 2. Exigences techniques
+
+A. Microsoft Dynamics NAV (obligatoire)
+
+Modélisation du processus : analyse des besoins, diagrammes (cas d’utilisation, processus BPMN ou activité)
+Paramétrage : données de base, journaux, séries de numéros, configuration
+Développement d’au moins 3 objets personnalisés (Table, Page, Codeunit, Report ou XMLport, selon vos besoins)
+Mise en place de rôles et permissions
+Exposition de données via Web Services (OData ou SOAP), à consommer depuis Power Apps / Power Automate
+Un état (Report) utile au métier
+
+B. Power Apps (obligatoire)
+
+Une application Canvas (ou Model-driven) avec au moins 4 écrans fonctionnels
+Connexion aux données de NAV (connecteur, Web Services ou source intermédiaire justifiée)
+Opérations complètes : consultation, création, modification, suppression
+Gestion des rôles (affichage conditionnel selon l’utilisateur)
+Interface ergonomique, cohérente, utilisable sur mobile ou tablette
+Formules et variables correctement structurées (nommage clair des contrôles)
+
+C. Power Automate (obligatoire)
+
+Au moins 3 flux utiles :
+Un flux d’approbation (circuit de validation)
+Un flux de notification (email ou Teams)
+Un flux planifié ou déclenché par un événement (relance, alerte, synchronisation)
+Gestion des erreurs (configuration « run after », notifications d’échec)
+Utilisation de conditions, de boucles et de variables
+
+D. Bonus (non obligatoires, valorisés dans la note)
+
+Intégration de Power BI (tableau de bord)
+Utilisation de Dataverse ou de SharePoint comme source complémentaire
+Déclenchement d’un flux depuis Power Apps
+Tests automatisés ou jeu de données de test documenté
+Sécurité avancée (filtrage de données par utilisateur)
+
+✅ 3. Environnement de travail
+
+Chaque étudiant prépare son environnement (NAV, tenant Microsoft 365 / Power Platform de développement ou d’essai)
+Aucune donnée réelle ou confidentielle ne doit être utilisée : uniquement des données fictives
+
+✅ 4. Organisation GitHub
+
+GitHub servira à documenter et versionner votre projet.
+
+Chaque étudiant doit disposer d’un compte GitHub.
+Rejoignez l’organisation GitHub du cours : 🔗 https://github.com/ERP-IGL5
+Créez votre dépôt en respectant la nomenclature : nom-prenom-projet-erp
+
+Exemples : benali-sarra-gestion-achats, trabelsi-ahmed-suivi-stock
+
+Structure attendue du dépôt
+
+nom-prenom-projet-erp/
+├── README.md
+├── /docs          (cahier des charges, diagrammes, guide utilisateur)
+├── /nav           (objets exportés en .txt ou .fob / .al, scripts, configuration)
+├── /powerapps     (application exportée .msapp ou solution + captures)
+├── /powerautomate (flux exportés en .zip ou captures + description)
+├── /rapport
+└── /presentation
+
+Le README.md doit contenir : présentation du projet, architecture de la solution (schéma), instructions d’installation et d’import, comptes et rôles de démonstration, captures d’écran.
+
+Bonnes pratiques Git
+
+Des commits réguliers avec des messages clairs (export des objets à chaque évolution significative)
+Une branche par fonctionnalité et des Pull Requests
+Pas de commit massif la veille de la remise
+
+📌 Merci de me communiquer votre identifiant GitHub (nom d’utilisateur) via Classroom dès que possible.
+
+Une invitation à rejoindre l’organisation vous sera ensuite envoyée. Après réception :
+
+Acceptez l’invitation GitHub.
+Rejoignez l’organisation.
+Créez votre dépôt en respectant la convention de nommage.
+
+⚠️ Aucun dépôt ne pourra être créé dans l’organisation tant que vous n’aurez pas communiqué votre identifiant GitHub et accepté l’invitation.
+
+✅ 5. Suivi du projet (Kanban GitHub)
+
+Créez dans votre dépôt un projet GitHub Projects nommé Suivi du projet - [Nom du projet]
+Colonnes minimales : 📌 Backlog, 📝 À faire, 🔄 En cours, 👀 En revue, ✅ Terminé
+Chaque tâche est créée sous forme d’Issue (description, date limite, état)
+Tâches types : analyse des besoins, cahier des charges, modélisation, paramétrage NAV, développement NAV, application Power Apps, flux Power Automate, tests, documentation, rapport, soutenance
+
+
+📝 6. Livrables
+
+Dépôt GitHub complet et à jour
+Solution fonctionnelle (NAV, Power Apps, Power Automate)
+Guide utilisateur et documentation technique
+Rapport (PDF) et support de présentation
+Vidéo de démonstration de 5 à 8 minutes (bout en bout du processus)
+Soutenance individuelle avec démonstration en direct
+
+⚠️ 7. Critères d’évaluation
+
+Pertinence de l’analyse et de la modélisation du processus métier
+Qualité du paramétrage et des développements NAV
+Qualité de l’application Power Apps (fonctionnalités, ergonomie)
+Pertinence et robustesse des flux Power Automate
+Intégration cohérente entre les trois outils
+Bonus : Power BI, Dataverse, sécurité avancée
+Gestion de projet : Kanban, Issues, Pull Requests
+Régularité des commits tout au long du semestre
+Qualité de la documentation, du rapport et de la soutenance
+Maîtrise personnelle : vous devrez expliquer et justifier vos choix techniques et démontrer la solution en direct
+
+🚫 Plagiat : toute solution copiée d’un autre étudiant ou reproduite sans compréhension entraînera une sanction. Les ressources externes (tutoriels, modèles) doivent être citées dans le README.md.

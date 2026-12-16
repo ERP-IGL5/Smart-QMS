@@ -1,0 +1,11 @@
+<dvtablesearch dvtablesearchid="404009d0-e8f2-f111-84eb-6045bd8b1378">
+  <appmoduleuniquename>sqms_SmartQMSe</appmoduleuniquename>
+  <iscustomizable>1</iscustomizable>
+  <m365appmoduleid>
+    <uniquename>sqms_SmartQMSe</uniquename>
+  </m365appmoduleid>
+  <name>M365_Primary_model_sqms_SmartQMSe</name>
+  <searchtype>0</searchtype>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</dvtablesearch>
